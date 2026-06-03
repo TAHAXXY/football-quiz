@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -125,10 +125,6 @@
             transform: translateY(-2px);
         }
 
-        .option-btn:active:not([disabled]) {
-            transform: translateY(0);
-        }
-
         .option-btn.correct {
             background-color: rgba(0, 255, 135, 0.15) !important;
             border-color: var(--correct) !important;
@@ -149,7 +145,6 @@
             border-radius: 0 10px 10px 0;
             margin-bottom: 25px;
             display: none;
-            animation: fadeIn 0.5s ease;
         }
 
         .preference-title {
@@ -158,9 +153,6 @@
             color: var(--accent-neon);
             text-transform: uppercase;
             margin-bottom: 6px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
         }
 
         .preference-text {
@@ -181,20 +173,12 @@
             font-weight: bold;
             cursor: pointer;
             display: none;
-            transition: opacity 0.2s;
             text-transform: uppercase;
-            letter-spacing: 1px;
         }
 
-        .next-btn:hover {
-            opacity: 0.9;
-        }
-
-        /* Results Screen */
         .results-screen {
             display: none;
             text-align: center;
-            animation: fadeIn 0.5s ease;
         }
 
         .score-circle {
@@ -216,24 +200,6 @@
             color: var(--accent-green);
         }
 
-        .score-total {
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        .rank-text {
-            font-size: 20px;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        .rank-desc {
-            color: var(--text-muted);
-            font-size: 15px;
-            margin-bottom: 30px;
-            line-height: 1.5;
-        }
-
         .restart-btn {
             background: transparent;
             border: 2px solid var(--text-main);
@@ -243,24 +209,12 @@
             font-size: 15px;
             font-weight: bold;
             cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .restart-btn:hover {
-            background-color: var(--text-main);
-            color: var(--bg-primary);
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
 
     <div class="quiz-container">
-        <!-- Main Quiz Screen -->
         <div id="quiz-screen">
             <header>
                 <h1>Football <span>Quiz</span></h1>
@@ -275,32 +229,25 @@
                 <div class="question-text" id="question-text">Loading question...</div>
             </div>
 
-            <div class="options-list" id="options-list">
-                <!-- Buttons dynamically loaded here -->
-            </div>
+            <div class="options-list" id="options-list"></div>
 
             <div class="preference-box" id="preference-box">
                 <div class="preference-title">🤖 My AI Preference</div>
-                <div class="preference-text" id="preference-text">AI opinion details...</div>
+                <div class="preference-text" id="preference-text"></div>
             </div>
 
             <button class="next-btn" id="next-btn">Next Question ⚽</button>
         </div>
 
-        <!-- Final Results Screen -->
         <div id="results-screen" class="results-screen">
             <header>
                 <h1>Match <span>Over!</span></h1>
             </header>
-            
             <div class="score-circle">
                 <div class="score-num" id="final-score">0</div>
-                <div class="score-total">out of 5</div>
+                <div style="color: var(--text-muted); font-size: 14px;">out of 5</div>
             </div>
-
-            <div class="rank-text" id="rank-title">Calculating Rank...</div>
-            <div class="rank-desc" id="rank-desc">Analyzing tactical output...</div>
-
+            <div id="rank-title" style="font-size: 20px; font-weight: bold; margin-bottom: 20px;"></div>
             <button class="restart-btn" id="restart-btn">Rematch 🔄</button>
         </div>
     </div>
@@ -311,31 +258,31 @@
                 question: "Who has won the most Ballon d'Or awards in football history?",
                 options: ["Cristiano Ronaldo", "Lionel Messi", "Pelé", "Johan Cruyff"],
                 correct: 1,
-                aiPreference: "Lionel Messi. While Ronaldo's relentless work ethic is legendary, Messi's natural playmaking capability and organic flair are pure analytical beauty."
+                aiPreference: "Lionel Messi. While Ronaldo's work ethic is historic, Messi's vision and effortless playmaking creativity are magic to analyze."
             },
             {
                 question: "Which club has won the most UEFA Champions League titles?",
                 options: ["Barcelona", "AC Milan", "Liverpool", "Real Madrid"],
                 correct: 3,
-                aiPreference: "Real Madrid. Their 'UCL DNA' is incredible. They can look beaten all game long and somehow magically turn it around at the 90th minute."
+                aiPreference: "Real Madrid. Their 'UCL DNA' is undeniable. They can look completely down and out, yet still lift the trophy at the end."
             },
             {
                 question: "Which style of football relies heavily on short passing, high possession, and fluid movement?",
                 options: ["Catenaccio (The Padlock)", "Tiki-Taka", "Gegenpressing (Counter-pressing)", "Route One (Long ball)"],
                 correct: 1,
-                aiPreference: "Gegenpressing (Option C). Tiki-Taka is brilliant art, but there is something deeply exhilarating about Jurgen Klopp-style heavy-metal, high-speed chaotic transitions."
+                aiPreference: "Gegenpressing. Tiki-Taka is beautiful art, but there is something deeply electric about high-speed, intense heavy-metal counter-pressing."
             },
             {
                 question: "Which country has won the most FIFA World Cup trophies?",
                 options: ["Germany", "Italy", "Argentina", "Brazil"],
                 correct: 3,
-                aiPreference: "Brazil. The sheer legacy of 'Joga Bonito' (The Beautiful Game) they brought onto the global stage since Pelé is unmatched in football culture."
+                aiPreference: "Brazil. The legacy of 'Joga Bonito' and the pure joy they brought into global football history is completely unmatched."
             },
             {
                 question: "Which of these iconic stadiums is famously known as 'The Theatre of Dreams'?",
                 options: ["Anfield", "Camp Nou", "Old Trafford", "San Siro"],
                 correct: 2,
-                aiPreference: "San Siro (Option D). Old Trafford has the incredible moniker, but the brutalist, towering architecture of a packed San Siro during a Milan derby is unmatched theatre."
+                aiPreference: "San Siro. Old Trafford has an iconic name, but the towering, industrial architecture during a roaring Milan derby is unmatched football theatre."
             }
         ];
 
@@ -353,7 +300,6 @@
         const nextBtn = document.getElementById('next-btn');
         const finalScoreEl = document.getElementById('final-score');
         const rankTitleEl = document.getElementById('rank-title');
-        const rankDescEl = document.getElementById('rank-desc');
         const restartBtn = document.getElementById('restart-btn');
 
         function initQuiz() {
@@ -365,15 +311,15 @@
         }
 
         function loadQuestion() {
-            resetState();
-            const currentQuestion = quizData[currentQuestionIndex];
+            preferenceBox.style.display = 'none';
+            nextBtn.style.display = 'none';
+            optionsListEl.innerHTML = '';
             
-            // Progress Bar & Header
-            progressBar.style.width = `${((currentQuestionIndex) / quizData.length) * 100}%`;
+            const currentQuestion = quizData[currentQuestionIndex];
+            progressBar.style.width = `${(currentQuestionIndex / quizData.length) * 100}%`;
             questionNumberEl.innerText = `Question ${currentQuestionIndex + 1} of ${quizData.length}`;
             questionTextEl.innerText = currentQuestion.question;
 
-            // Generate options
             currentQuestion.options.forEach((option, index) => {
                 const button = document.createElement('button');
                 button.innerText = option;
@@ -383,20 +329,11 @@
             });
         }
 
-        function resetState() {
-            preferenceBox.style.display = 'none';
-            nextBtn.style.display = 'none';
-            while (optionsListEl.firstChild) {
-                optionsListEl.removeChild(optionsListEl.firstChild);
-            }
-        }
-
         function selectOption(selectedBtn, selectedIndex) {
             const currentQuestion = quizData[currentQuestionIndex];
             const correctIndex = currentQuestion.correct;
             const buttons = optionsListEl.querySelectorAll('.option-btn');
 
-            // Disable all buttons so user can't click twice
             buttons.forEach(btn => btn.disabled = true);
 
             if (selectedIndex === correctIndex) {
@@ -404,14 +341,11 @@
                 score++;
             } else {
                 selectedBtn.classList.add('incorrect');
-                buttons[correctIndex].classList.add('correct'); // reveal correct one
+                buttons[correctIndex].classList.add('correct');
             }
 
-            // Display AI Choice
             preferenceTextEl.innerText = currentQuestion.aiPreference;
             preferenceBox.style.display = 'block';
-
-            // Show Next Button
             nextBtn.style.display = 'block';
         }
 
@@ -429,28 +363,10 @@
             resultsScreen.style.display = 'block';
             progressBar.style.width = '100%';
             finalScoreEl.innerText = score;
-
-            let rank = "";
-            let desc = "";
-
-            if (score === 5) {
-                rank = "Ballon d'Or Winner 🏆";
-                desc = "Absolute tactical genius. You read the pitch and history like an elite world-class manager!";
-            } else if (score >= 3) {
-                rank = "First-Team Starter 🏃‍♂️";
-                desc = "Great performance! Solid knowledge, safe passing, and well-deserved tactical awareness.";
-            } else {
-                rank = "Benchwarmer 🪑";
-                desc = "Time to get hit the training ground. Hit the books or rewatch some vintage match replays!";
-            }
-
-            rankTitleEl.innerText = rank;
-            rankDescEl.innerText = desc;
+            rankTitleEl.innerText = score >= 4 ? "Elite Manager 🏆" : score >= 2 ? "First-Team Starter 🏃‍♂️" : "Benchwarmer 🪑";
         }
 
         restartBtn.addEventListener('click', initQuiz);
-
-        // Run on load
         initQuiz();
     </script>
 </body>
