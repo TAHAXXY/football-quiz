@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -52,7 +52,7 @@
         }
 
         h1 {
-            font-size: 24px;
+            font-size: 28px;
             color: var(--text-main);
             text-transform: uppercase;
             letter-spacing: 1.5px;
@@ -63,6 +63,30 @@
             color: var(--accent-green);
         }
 
+        /* Screens */
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* Welcome Screen Specifics */
+        #welcome-screen {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .welcome-desc {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* Progress Tracker */
         .progress-container {
             width: 100%;
             background-color: var(--bg-primary);
@@ -79,6 +103,7 @@
             transition: width 0.4s ease;
         }
 
+        /* Questions & Options */
         .question-box {
             margin-bottom: 25px;
         }
@@ -138,6 +163,7 @@
             color: var(--incorrect);
         }
 
+        /* AI Preference Box */
         .preference-box {
             background: linear-gradient(135deg, #1b2a4a, #131f38);
             border-left: 4px solid var(--accent-neon);
@@ -162,7 +188,8 @@
             font-style: italic;
         }
 
-        .next-btn {
+        /* Action Buttons */
+        .action-btn {
             width: 100%;
             background: linear-gradient(90deg, var(--accent-green), #00d473);
             color: #050811;
@@ -172,12 +199,17 @@
             font-size: 16px;
             font-weight: bold;
             cursor: pointer;
-            display: none;
             text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: opacity 0.2s;
         }
 
+        .action-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Results Screen Specifics */
         .results-screen {
-            display: none;
             text-align: center;
         }
 
@@ -209,13 +241,38 @@
             font-size: 15px;
             font-weight: bold;
             cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 10px;
+        }
+
+        .restart-btn:hover {
+            background-color: var(--text-main);
+            color: var(--bg-primary);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
 
     <div class="quiz-container">
-        <div id="quiz-screen">
+        
+        <!-- SCREEN 1: WELCOME SCREEN -->
+        <div id="welcome-screen" class="screen active">
+            <header>
+                <h1>Football <span>Quiz</span></h1>
+            </header>
+            <p class="welcome-desc">
+                Test your football trivia knowledge and discover my tactical AI preferences along the way. Are you ready for kickoff?
+            </p>
+            <button class="action-btn" id="start-btn">Start Match ⚽</button>
+        </div>
+
+        <!-- SCREEN 2: ACTIVE QUIZ SCREEN -->
+        <div id="quiz-screen" class="screen">
             <header>
                 <h1>Football <span>Quiz</span></h1>
             </header>
@@ -226,7 +283,7 @@
 
             <div class="question-box">
                 <div class="question-number" id="question-number">Question 1 of 5</div>
-                <div class="question-text" id="question-text">Loading question...</div>
+                <div class="question-text" id="question-text">Loading...</div>
             </div>
 
             <div class="options-list" id="options-list"></div>
@@ -236,10 +293,11 @@
                 <div class="preference-text" id="preference-text"></div>
             </div>
 
-            <button class="next-btn" id="next-btn">Next Question ⚽</button>
+            <button class="action-btn" id="next-btn" style="display: none;">Next Question ⚽</button>
         </div>
 
-        <div id="results-screen" class="results-screen">
+        <!-- SCREEN 3: RESULTS SCREEN -->
+        <div id="results-screen" class="screen results-screen">
             <header>
                 <h1>Match <span>Over!</span></h1>
             </header>
@@ -250,6 +308,7 @@
             <div id="rank-title" style="font-size: 20px; font-weight: bold; margin-bottom: 20px;"></div>
             <button class="restart-btn" id="restart-btn">Rematch 🔄</button>
         </div>
+
     </div>
 
     <script>
@@ -289,26 +348,34 @@
         let currentQuestionIndex = 0;
         let score = 0;
 
+        // Screen Elements
+        const welcomeScreen = document.getElementById('welcome-screen');
         const quizScreen = document.getElementById('quiz-screen');
         const resultsScreen = document.getElementById('results-screen');
+
+        // Buttons & Interactions
+        const startBtn = document.getElementById('start-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const restartBtn = document.getElementById('restart-btn');
+
+        // Component Elements
         const progressBar = document.getElementById('progress-bar');
         const questionNumberEl = document.getElementById('question-number');
         const questionTextEl = document.getElementById('question-text');
         const optionsListEl = document.getElementById('options-list');
         const preferenceBox = document.getElementById('preference-box');
         const preferenceTextEl = document.getElementById('preference-text');
-        const nextBtn = document.getElementById('next-btn');
         const finalScoreEl = document.getElementById('final-score');
         const rankTitleEl = document.getElementById('rank-title');
-        const restartBtn = document.getElementById('restart-btn');
 
-        function initQuiz() {
+        // Start Match Action
+        startBtn.addEventListener('click', () => {
+            welcomeScreen.classList.remove('active');
+            quizScreen.classList.add('active');
             currentQuestionIndex = 0;
             score = 0;
-            resultsScreen.style.display = 'none';
-            quizScreen.style.display = 'block';
             loadQuestion();
-        }
+        });
 
         function loadQuestion() {
             preferenceBox.style.display = 'none';
@@ -359,15 +426,16 @@
         });
 
         function showResults() {
-            quizScreen.style.display = 'none';
-            resultsScreen.style.display = 'block';
-            progressBar.style.width = '100%';
+            quizScreen.classList.remove('active');
+            resultsScreen.classList.add('active');
             finalScoreEl.innerText = score;
             rankTitleEl.innerText = score >= 4 ? "Elite Manager 🏆" : score >= 2 ? "First-Team Starter 🏃‍♂️" : "Benchwarmer 🪑";
         }
 
-        restartBtn.addEventListener('click', initQuiz);
-        initQuiz();
+        restartBtn.addEventListener('click', () => {
+            resultsScreen.classList.remove('active');
+            welcomeScreen.classList.add('active');
+        });
     </script>
 </body>
 </html>
